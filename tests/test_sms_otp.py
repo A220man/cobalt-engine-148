@@ -63,6 +63,14 @@ def test_multiple_newlines_accepted():
     data = response.json()
     assert data["template"].count('\n') >= 3
 
+
+def test_health_endpoint():
+    """Health endpoint should return healthy status."""
+    response = client.get('/health')
+    assert response.status_code == 200
+    data = response.json()
+    assert data['status'] == 'healthy'
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
 
