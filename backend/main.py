@@ -5,6 +5,7 @@ SMS OTP Service with newline support for WebOTP API compliance.
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, field_validator
 import re
+import random
 
 app = FastAPI(title="Cobalt Engine SMS OTP Service")
 
@@ -59,7 +60,7 @@ async def send_sms_otp(request: SMSOTPRequest):
     template = templates.get(request.template_id, templates["default"])
     
     # Generate a 6-digit code
-    import random
+
     code = str(random.randint(100000, 999999))
     
     # Render template with code - preserves newlines
