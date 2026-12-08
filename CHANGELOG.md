@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.10.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.9.1 — work-in-progress checkpoint
+
+- Added multi-named SMS OTP template management with CRUD operations
+- Added template listing endpoint `GET /api/auth/sms/otp/templates`
+- Added `template_id` field to `SMSOTPTemplate` model for named template support
+- Backward compatible: existing code using default template continues to work
+- Added 7 new tests for multi-template management
+- Improved code safety: using `secrets.randbelow` for OTP code generation
+
 ## 1.9.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
